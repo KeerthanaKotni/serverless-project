@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6ff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 70%;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f3c88;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #1f3c88;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #14275e;
+        }
+
+        #message {
+            font-weight: bold;
+            margin-top: 15px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Job Application Portal</h1>
+
+    <h2>Job Details</h2>
+    <p><b>Job Title:</b> Software Developer</p>
+    <p><b>Company:</b> Demo Technologies Pvt Ltd</p>
+    <p><b>Location:</b> Hyderabad</p>
+    <p><b>Experience:</b> 0-2 Years</p>
+    <p><b>Skills:</b> Java, SQL, HTML, CSS</p>
+    <p><b>Description:</b> We are hiring freshers for software development role.</p>
+
+    <h2>Apply Now</h2>
+
+    <input type="text" id="fullName" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email Address">
+    <input type="text" id="phoneNumber" placeholder="Phone Number">
+    <input type="text" id="qualification" placeholder="Qualification">
+    <input type="text" id="experience" placeholder="Years of Experience">
+    <input type="text" id="skills" placeholder="Skills">
+    <textarea id="coverLetter" placeholder="Cover Letter"></textarea>
+
+    <button onclick="submitApplication()">Apply Now</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+async function submitApplication() {
+    const data = {
+        fullName: document.getElementById("fullName").value,
+        email: document.getElementById("email").value,
+        phoneNumber: document.getElementById("phoneNumber").value,
+        qualification: document.getElementById("qualification").value,
+        experience: document.getElementById("experience").value,
+        skills: document.getElementById("skills").value,
+        coverLetter: document.getElementById("coverLetter").value
+    };
+
+    if (!data.fullName || !data.email || !data.phoneNumber || !data.qualification || !data.experience || !data.skills || !data.coverLetter) {
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerHTML = "Please fill all fields";
+        return;
+    }
+
+    const response = await fetch("YOUR_API_ENDPOINT_HERE", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    document.getElementById("message").style.color = "green";
+    document.getElementById("message").innerHTML = result.message;
+}
+</script>
+
+</body>
+</html>
